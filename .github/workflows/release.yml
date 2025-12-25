@@ -297,7 +297,7 @@ jobs:
 
       - name: Upload Artifact
         if: steps.check-version.outputs.skipped == 'false'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: dist-base
           path: src/backend/base/dist
@@ -378,7 +378,7 @@ jobs:
       # PyPI publishing moved to after cross-platform testing
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: dist-main
           path: dist
@@ -427,7 +427,7 @@ jobs:
           uv pip install dist/*.whl --force-reinstall
           uv run lfx --help
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: dist-lfx
           path: src/lfx/dist
